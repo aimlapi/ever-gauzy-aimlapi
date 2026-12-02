@@ -214,4 +214,12 @@ describe('aimlapiProviderDefinition', () => {
 		expect(definition.defaultBaseUrl).toBe('https://api.aimlapi.com/v1');
 		expect(definition.models.map((entry: { id: string }) => entry.id)).toContain(definition.defaultModel);
 	});
+
+	it('ranks right after OpenRouter (20) and ahead of Vercel AI Gateway (30)', () => {
+		const definition = loadDefinition();
+
+		// The implicit default is the first CONFIGURED provider by `order`, so this only matters once a key is set.
+		expect(definition.order).toBeGreaterThan(20);
+		expect(definition.order).toBeLessThan(30);
+	});
 });
