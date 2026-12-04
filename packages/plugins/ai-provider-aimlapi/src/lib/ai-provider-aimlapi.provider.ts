@@ -88,10 +88,7 @@ export const aimlapiProviderDefinition: IAiChatProviderDefinition = {
 	defaultModel: 'anthropic/claude-sonnet-5',
 	listModels: listCatalogue,
 	defaultBaseUrl: DEFAULT_BASE_URL,
-	// First paid gateway in the list: right after OpenRouter (20, which also carries the free tier) and
-	// ahead of Vercel AI Gateway (30) and the single-vendor providers. Only providers with a credential
-	// are candidates for the implicit default, so this changes nothing until an AI/ML API key is set.
-	order: 25,
+	order: 35,
 	websiteUrl: 'https://aimlapi.com',
 	apiKeysUrl: 'https://aimlapi.com/app/keys',
 
